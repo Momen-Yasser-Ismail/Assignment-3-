@@ -13,8 +13,8 @@ private:
     static constexpr int BLANK = 0;
     std::set<int> used_numbers;
 
-    bool is_valid_number_for_symbol(int num, int symbol) const;
-    bool line_sums_to_15(int a, int b, int c) const;
+    bool is_valid_number(int num, int turn_symbol) const;
+    bool sum_is_15(int a, int b, int c) const;
 
 public:
     NumXOBoard();
@@ -31,16 +31,17 @@ public:
 
 class NumXOMinimaxPlayer : public bgf::Player<int> {
 private:
-    int opponent_symbol() const;
-    int minimax(bgf::Board<int>& sim_board, int depth, bool is_maximizing) const;
+    int minimax(bgf::Board<int>& sim_board, int depth, bool maximizing) const;
 
 public:
     NumXOMinimaxPlayer(std::string name, int symbol);
-
     std::optional<bgf::Move<int>> choose_move() override;
 };
 
 class NumXOConsoleUI : public bgf::ConsoleUI<int> {
+private:
+    std::shared_ptr<bgf::Player<int>> make_player(const std::string& label, int symbol, const std::string& hint);
+
 public:
     NumXOConsoleUI();
 
