@@ -32,6 +32,7 @@ bool NumXOBoard::update_board(const bgf::Move<int>& move) {
     return true;
 }
 
+
 bool NumXOBoard::undo_move(const bgf::Move<int>& move) {
     int x = move.get_x();
     int y = move.get_y();
