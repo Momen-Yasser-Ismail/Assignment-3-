@@ -2,7 +2,8 @@
 #include "XO_Game.h"
 #include "NumXO_Game.h"
 #include "Memory_XO.h"
-
+#include "XO4_Game.h"
+#include "Pyramid_XO.h"
 
 #include <iostream>
 #include <limits>
@@ -17,6 +18,27 @@ void play_xo() {
     engine.run();
 }
 
+// Game 7
+void play_xo4() {
+    auto ui = std::make_shared<XO4ConsoleUI>();
+    auto board = std::make_shared<XO4Board>();
+    auto players = ui->setup_players();
+
+    bgf::GameEngine<char> engine(board, players, ui);
+    engine.run();
+}
+
+// Game 8 
+void play_pyramid_xo() {
+    auto ui = std::make_shared<PyramidConsoleUI>();
+    auto board = std::make_shared<PyramidBoard>();
+    auto players = ui->setup_players();
+
+    bgf::GameEngine<char> engine(board, players, ui);
+    engine.run();
+}
+
+// Game 9
 void play_numerical_xo() {
     auto ui = std::make_shared<NumXOConsoleUI>();
     auto board = std::make_shared<NumXOBoard>();
@@ -26,6 +48,7 @@ void play_numerical_xo() {
     engine.run();
 }
 
+// Game 13
 void play_memory_xo() {
     auto ui = std::make_shared<MemoryConsoleUI>();
     auto board = std::make_shared<MemoryBoard>();
@@ -43,6 +66,8 @@ int main() {
                   << "  [1] Classic X-O (3x3)\n"
                   << "  [2] Numerical X-O (3x3)\n"
                   << "  [3] Memory X-O (3x3)\n"
+                  << "  [4] 4x4 Tic-Tac-Toe\n"
+                  << "  [5] Pyramid Tic-Tac-Toe\n"
                   << "  [0] Exit\n"
                   << "------------------------------------\n"
                   << "Choose an option: ";
@@ -69,6 +94,12 @@ int main() {
             break;
         case 3:
             play_memory_xo();
+            break;
+        case 4:
+            play_xo4();
+            break;
+        case 5:
+            play_pyramid_xo();
             break;
         default:
             std::cout << "Invalid choice. Try again.\n";
