@@ -4,7 +4,6 @@
 
 // Include the necessary headers for the game classes
 #include "BoardGame_Framework.h"
-#include "XO_Game.h"
 #include "Misere_game.h"
 #include "Diamond_Game.h"
 #include "XO4_Game.h"
@@ -12,16 +11,6 @@
 #include "NumXO_Game.h"
 #include "Infinity_XO.h"
 #include "Memory_XO.h"
-
-// Example game 
-void play_xo() {
-    auto ui = std::make_shared<XOConsoleUI>();
-    auto board = std::make_shared<XOBoard>();
-    auto players = ui->setup_players();
-
-    bgf::GameEngine<char> engine(board, players, ui);
-    engine.run();
-}
 
 // Game 5
 void play_misere() {
@@ -98,14 +87,17 @@ int main() {
         std::cout << "\n====================================\n"
                   << "      FCAI Board Games Menu\n"
                   << "====================================\n"
-                  << "  [1] Classic X-O (3x3)\n"
-                  << "  [2] Numerical X-O (3x3)\n"
-                  << "  [3] Memory X-O (3x3)\n"
-                  << "  [4] 4x4 Tic-Tac-Toe\n"
-                  << "  [5] Pyramid Tic-Tac-Toe\n"
+                  << "  [1] "
+                  << "  [2] "
+                  << "  [3] "
+                  << "  [4] "
+                  << "  [5] Misere Tic-Tac-Toe\n"
                   << "  [6] Diamond X-O\n"
-                  << "  [7] Misere Tic-Tac-Toe\n"
-                  << "  [8] Infinity X-O\n"
+                  << "  [7] 4x4 Tic-Tac-Toe\n"
+                  << "  [8] Pyramid Tic-Tac-Toe\n"
+                  << "  [9] Numerical X-O (3x3)\n"
+                  << "  [10] Infinity X-O\n"
+                  << "  [11] Memory X-O (3x3)\n"
                   << "  [0] Exit\n"
                   << "------------------------------------\n"
                   << "Choose an option: ";
@@ -125,28 +117,33 @@ int main() {
 
         switch (choice) {
         case 1:
-            play_xo();
-            break;
+
         case 2:
-            play_numerical_xo();
-            break;
+
         case 3:
-            play_memory_xo();
-            break;
+
         case 4:
-            play_xo4();
-            break;
+            
         case 5:
-            play_pyramid_xo();
+            play_misere();
             break;
         case 6:
             play_diamond_xo();
-            break;
+            break;  
         case 7:
-            play_misere();
+            play_xo4();
             break;
         case 8:
+            play_pyramid_xo();
+            break;
+        case 9:
+            play_numerical_xo();
+            break;
+        case 10:
             play_infinity_xo();
+            break;
+        case 11:
+            play_memory_xo();
             break;
         default:
             std::cout << "Invalid choice. Try again.\n";
