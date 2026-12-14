@@ -1,16 +1,19 @@
-#include "BoardGame_Framework.h"
-#include "XO_Game.h"
-#include "NumXO_Game.h"
-#include "Memory_XO.h"
-#include "XO4_Game.h"
-#include "Pyramid_XO.h"
-#include "Diamond_Game.h"
-#include "Misere_game.h"
-
 #include <iostream>
 #include <limits>
 #include <memory>
 
+// Include the necessary headers for the game classes
+#include "BoardGame_Framework.h"
+#include "XO_Game.h"
+#include "Misere_game.h"
+#include "Diamond_Game.h"
+#include "XO4_Game.h"
+#include "Pyramid_XO.h"
+#include "NumXO_Game.h"
+#include "Infinity_XO.h"
+#include "Memory_XO.h"
+
+// Example game 
 void play_xo() {
     auto ui = std::make_shared<XOConsoleUI>();
     auto board = std::make_shared<XOBoard>();
@@ -70,6 +73,16 @@ void play_numerical_xo() {
     engine.run();
 }
 
+// Game 11 
+void play_infinity_xo() {
+    auto ui = std::make_shared<InfinityConsoleUI>();
+    auto board = std::make_shared<InfinityBoard>();
+    auto players = ui->setup_players();
+
+    bgf::GameEngine<char> engine(board, players, ui);
+    engine.run();
+}
+
 // Game 13
 void play_memory_xo() {
     auto ui = std::make_shared<MemoryConsoleUI>();
@@ -92,6 +105,7 @@ int main() {
                   << "  [5] Pyramid Tic-Tac-Toe\n"
                   << "  [6] Diamond X-O\n"
                   << "  [7] Misere Tic-Tac-Toe\n"
+                  << "  [8] Infinity X-O\n"
                   << "  [0] Exit\n"
                   << "------------------------------------\n"
                   << "Choose an option: ";
@@ -130,6 +144,9 @@ int main() {
             break;
         case 7:
             play_misere();
+            break;
+        case 8:
+            play_infinity_xo();
             break;
         default:
             std::cout << "Invalid choice. Try again.\n";
