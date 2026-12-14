@@ -4,6 +4,8 @@
 #include "Memory_XO.h"
 #include "XO4_Game.h"
 #include "Pyramid_XO.h"
+#include "Diamond_Game.h"
+#include "Misere_game.h"
 
 #include <iostream>
 #include <limits>
@@ -12,6 +14,26 @@
 void play_xo() {
     auto ui = std::make_shared<XOConsoleUI>();
     auto board = std::make_shared<XOBoard>();
+    auto players = ui->setup_players();
+
+    bgf::GameEngine<char> engine(board, players, ui);
+    engine.run();
+}
+
+// Game 5
+void play_misere() {
+    auto ui = std::make_shared<MisereConsoleUI>();
+    auto board = std::make_shared<MisereBoard>();
+    auto players = ui->setup_players();
+
+    bgf::GameEngine<char> engine(board, players, ui);
+    engine.run();
+}
+
+// Game 6
+void play_diamond_xo() {
+    auto ui = std::make_shared<DiamondConsoleUI>();
+    auto board = std::make_shared<DiamondBoard>();
     auto players = ui->setup_players();
 
     bgf::GameEngine<char> engine(board, players, ui);
@@ -68,6 +90,8 @@ int main() {
                   << "  [3] Memory X-O (3x3)\n"
                   << "  [4] 4x4 Tic-Tac-Toe\n"
                   << "  [5] Pyramid Tic-Tac-Toe\n"
+                  << "  [6] Diamond X-O\n"
+                  << "  [7] Misere Tic-Tac-Toe\n"
                   << "  [0] Exit\n"
                   << "------------------------------------\n"
                   << "Choose an option: ";
@@ -100,6 +124,12 @@ int main() {
             break;
         case 5:
             play_pyramid_xo();
+            break;
+        case 6:
+            play_diamond_xo();
+            break;
+        case 7:
+            play_misere();
             break;
         default:
             std::cout << "Invalid choice. Try again.\n";
