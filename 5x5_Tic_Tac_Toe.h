@@ -1,7 +1,6 @@
 #pragma once
 
 #include "BoardGame_Framework.h"
-#include "XO_Game.h"
 #include <array>
 #include <memory>
 #include <optional>

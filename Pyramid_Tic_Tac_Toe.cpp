@@ -1,9 +1,9 @@
-#include "Pyramid_XO.h"
+#include "Pyramid_Tic_Tac_Toe.h"
 #include <algorithm>
 #include <iostream>
 #include <limits>
 
-// ==================== PyramidBoard ====================
+// ==================== Pyramid Board ====================
 
 PyramidBoard::PyramidBoard()
     : bgf::Board<char>(3, 5, BLANK) {
@@ -89,7 +89,7 @@ std::vector<bgf::Move<char>> PyramidBoard::get_valid_moves(char symbol) const {
     return moves;
 }
 
-// ==================== PyramidMinimaxPlayer ====================
+// ==================== Pyramid MinimaxPlayer ====================
 
 PyramidMinimaxPlayer::PyramidMinimaxPlayer(std::string name, char symbol)
     : bgf::Player<char>(std::move(name), symbol, bgf::PlayerType::AI) {
@@ -154,7 +154,7 @@ std::optional<bgf::Move<char>> PyramidMinimaxPlayer::choose_move() {
     return best_move;
 }
 
-// ==================== PyramidConsoleUI ====================
+// ==================== Pyramid ConsoleUI ====================
 
 PyramidConsoleUI::PyramidConsoleUI()
     : bgf::ConsoleUI<char>(3) {

@@ -4,15 +4,32 @@
 
 // Include the necessary headers for the game classes
 #include "BoardGame_Framework.h"
-#include "Misere_game.h"
-#include "Diamond_Game.h"
-#include "XO4_Game.h"
-#include "Pyramid_XO.h"
-#include "NumXO_Game.h"
-#include "Infinity_XO.h"
-#include "Memory_XO.h"
+#include "5x5_Tic_Tac_Toe.h"
+#include "Misere_Tic_Tac_Toe.h"
+#include "Diamond_Tic_Tace_Toe.h"
+#include "4x4_Tic_Tac_Toe.h"
+#include "Pyramid_Tic_Tac_Toe.h"
+#include "Numerical_Tic_Tac_Toe.h"
+#include "Infinity_Tic_Tac_Toe.h"
+#include "Memory_Tic_Tac_Toe.h"
 
-// Game 5
+// Game 1 (SUS)
+
+// Game 2 (Four-in-a-Row)
+
+// Game 3 (5 x5 Tic-Tac-Toe)
+void play_5x5_tic_tac_toe() {
+    auto ui = std::make_shared<fui>();
+    auto board = std::make_shared<fivebyfiveboard>();
+    auto players = ui->setup_players();
+
+    bgf::GameEngine<char> engine(board, players, ui);
+    engine.run();
+}
+
+// Game 4 (Word Tic-Tac-Toe)
+
+// Game 5 (Misere Tic-Tac-Toe)
 void play_misere() {
     auto ui = std::make_shared<MisereConsoleUI>();
     auto board = std::make_shared<MisereBoard>();
@@ -22,7 +39,7 @@ void play_misere() {
     engine.run();
 }
 
-// Game 6
+// Game 6 (Diamond Tic-Tac-Toe)
 void play_diamond_xo() {
     auto ui = std::make_shared<DiamondConsoleUI>();
     auto board = std::make_shared<DiamondBoard>();
@@ -32,7 +49,7 @@ void play_diamond_xo() {
     engine.run();
 }
 
-// Game 7
+// Game 7 (4x4 Tic-Tac-Toe)
 void play_xo4() {
     auto ui = std::make_shared<XO4ConsoleUI>();
     auto board = std::make_shared<XO4Board>();
@@ -42,7 +59,7 @@ void play_xo4() {
     engine.run();
 }
 
-// Game 8 
+// Game 8 (Pyramid Tic-Tac-Toe)
 void play_pyramid_xo() {
     auto ui = std::make_shared<PyramidConsoleUI>();
     auto board = std::make_shared<PyramidBoard>();
@@ -52,7 +69,7 @@ void play_pyramid_xo() {
     engine.run();
 }
 
-// Game 9
+// Game 9 (Numerical Tic-Tac-Toe)
 void play_numerical_xo() {
     auto ui = std::make_shared<NumXOConsoleUI>();
     auto board = std::make_shared<NumXOBoard>();
@@ -62,7 +79,7 @@ void play_numerical_xo() {
     engine.run();
 }
 
-// Game 11 
+// Game 11 (Infinity Tic-Tac-Toe)
 void play_infinity_xo() {
     auto ui = std::make_shared<InfinityConsoleUI>();
     auto board = std::make_shared<InfinityBoard>();
@@ -72,7 +89,7 @@ void play_infinity_xo() {
     engine.run();
 }
 
-// Game 13
+// Game 13 (Memory Tic-Tac-Toe)
 void play_memory_xo() {
     auto ui = std::make_shared<MemoryConsoleUI>();
     auto board = std::make_shared<MemoryBoard>();
@@ -87,10 +104,10 @@ int main() {
         std::cout << "\n====================================\n"
                   << "      FCAI Board Games Menu\n"
                   << "====================================\n"
-                  << "  [1] "
-                  << "  [2] "
-                  << "  [3] "
-                  << "  [4] "
+                  << "  [1] SUS\n"
+                  << "  [2] Four-in-a-Row\n"
+                  << "  [3] 5 x5 Tic-Tac-Toe\n"
+                  << "  [4] Word Tic-Tac-Toe\n"
                   << "  [5] Misere Tic-Tac-Toe\n"
                   << "  [6] Diamond X-O\n"
                   << "  [7] 4x4 Tic-Tac-Toe\n"
@@ -117,13 +134,20 @@ int main() {
 
         switch (choice) {
         case 1:
-
+            // play_sus(); // Implement this function if needed
+            std::cout << "SUS game is not implemented yet.\n";
+            break;
         case 2:
-
+            // play_four_in_a_row(); // Implement this function if needed
+            std::cout << "Four-in-a-Row game is not implemented yet.\n";
+            break;
         case 3:
-
+            play_5x5_tic_tac_toe();
+            break;
         case 4:
-            
+            // play_word_tic_tac_toe(); // Implement this function if needed
+            std::cout << "Word Tic-Tac-Toe game is not implemented yet.\n";
+            break;
         case 5:
             play_misere();
             break;
