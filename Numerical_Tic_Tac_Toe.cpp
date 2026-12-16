@@ -1,9 +1,9 @@
-#include "NumXO_Game.h"
+#include "Numerical_Tic_Tac_Toe.h"
 #include <algorithm>
 #include <iostream>
 #include <limits>
 
-// ==================== NumXOBoard ====================
+// ==================== Numerical Board ====================
 
 NumXOBoard::NumXOBoard() : bgf::Board<int>(3, 3, BLANK) {}
 
@@ -31,7 +31,6 @@ bool NumXOBoard::update_board(const bgf::Move<int>& move) {
     ++n_moves;
     return true;
 }
-
 
 bool NumXOBoard::undo_move(const bgf::Move<int>& move) {
     int x = move.get_x();
@@ -88,7 +87,7 @@ std::vector<bgf::Move<int>> NumXOBoard::get_valid_moves(int symbol) const {
     return moves;
 }
 
-// ==================== NumXOMinimaxPlayer ====================
+// ==================== Numerical MinimaxPlayer ====================
 
 NumXOMinimaxPlayer::NumXOMinimaxPlayer(std::string name, int symbol)
     : bgf::Player<int>(std::move(name), symbol, bgf::PlayerType::AI) {}
@@ -142,7 +141,7 @@ std::optional<bgf::Move<int>> NumXOMinimaxPlayer::choose_move() {
     return best_move;
 }
 
-// ==================== NumXOConsoleUI ====================
+// ==================== Numerical ConsoleUI ====================
 
 NumXOConsoleUI::NumXOConsoleUI() : bgf::ConsoleUI<int>(3) {}
 
