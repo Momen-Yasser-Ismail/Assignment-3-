@@ -1,10 +1,10 @@
-# include "tic_tac_toe.h"
-
+# include "5x5_Tic_Tac_Toe.h"
 # include <iostream>
-
 # include <algorithm>
 
 using namespace std;
+
+// ==================== 5x5 Board ====================
 
 fivebyfiveboard::fivebyfiveboard():bgf::Board<char>(5,5,empty){
 
@@ -172,6 +172,8 @@ char fiveplayer::opponent_symbol()const {
 
 }
 
+// ==================== 5x5 MinimaxPlayer ====================
+
 int fiveplayer::minimax(bgf::Board<char>& sim_board ,int depth , bool is_maximize) const{
     
     fivebyfiveboard& b = dynamic_cast<fivebyfiveboard&>(sim_board);
@@ -264,6 +266,7 @@ optional<bgf::Move<char>> fiveplayer::choose_move(){
     return best_move;
 }
 
+// ==================== 5x5 ConsoleUI ====================
 
 fui::fui():bgf::ConsoleUI<char>(5){
 
@@ -326,12 +329,3 @@ optional<bgf::Move<char>> fui::get_human_move(const bgf::Player<char>& player){
 
     return bgf::Move<char>(x,y,player.get_symbol());
 }
-
-// int main (){
-//     auto ui = std::make_shared<fui>();
-//     auto board = std::make_shared<fivebyfiveboard>();
-//     auto players = ui->setup_players();
-
-//     bgf::GameEngine<char> engine(board, players, ui);
-//     engine.run();
-// }

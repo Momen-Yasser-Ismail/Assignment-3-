@@ -1,7 +1,8 @@
-#include "Infinity_XO.h"
+#include "Infinity_Tic_Tac_Toe.h"
 #include <algorithm>
 
-// ==================== InfinityBoard ====================
+// ==================== Infinity Board ====================
+
 InfinityBoard::InfinityBoard() : bgf::Board<char>(3, 3, BLANK) {}
 
 bool InfinityBoard::update_board(const bgf::Move<char>& move) {
@@ -56,7 +57,8 @@ std::vector<bgf::Move<char>> InfinityBoard::get_valid_moves(char symbol) const {
     return moves;
 }
 
-// ==================== InfinitySmartPlayer ====================
+// ==================== Infinity MinimaxPlayer ====================
+
 InfinitySmartPlayer::InfinitySmartPlayer(std::string name, char symbol)
     : bgf::Player<char>(name, symbol, bgf::PlayerType::AI) {}
 
@@ -121,7 +123,8 @@ std::optional<bgf::Move<char>> InfinitySmartPlayer::choose_move() {
     return best_moves[dist(rng)];
 }
 
-// ==================== InfinityConsoleUI ====================
+// ==================== Infinity ConsoleUI ====================
+
 InfinityConsoleUI::InfinityConsoleUI() : bgf::ConsoleUI<char>(3) {}
 
 std::array<std::shared_ptr<bgf::Player<char>>, 2> InfinityConsoleUI::setup_players() {

@@ -1,8 +1,8 @@
-#include "Memory_XO.h"
+#include "Memory_Tic_Tac_Toe.h"
 using namespace bgf;
 
 
-// Memory Board
+// ==================== Memory Board ====================
 
 MemoryBoard::MemoryBoard() : Board<char>(3, 3, BLANK) {}
 
@@ -68,7 +68,7 @@ std::vector<std::vector<char>> MemoryBoard::get_display_matrix() const {
 }
 
 
-// AI Player
+// ==================== Memory AI Player ====================
 
 std::optional<Move<char>> MemoryAIPlayer::choose_move() {
     const Board<char>* b = get_board_ptr();
@@ -107,7 +107,7 @@ std::optional<Move<char>> MemoryAIPlayer::choose_move() {
 }
 
 
-// Console UI
+// ==================== Memory ConsoleUI ====================
 
 std::array<std::shared_ptr<Player<char>>, 2> MemoryConsoleUI::setup_players() {
     std::array<std::shared_ptr<Player<char>>, 2> players;

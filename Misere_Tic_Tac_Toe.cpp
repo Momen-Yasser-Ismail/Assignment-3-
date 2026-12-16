@@ -1,7 +1,9 @@
-#include "Misere_Game.h"
+#include "Misere_Tic_Tac_Toe.h"
 #include <algorithm>
 #include <iostream>
 #include <limits>
+
+// ==================== Misere Board ====================
 
 MisereBoard::MisereBoard()
     : bgf::Board<char>(3, 3, BLANK) {
@@ -75,6 +77,7 @@ std::vector<bgf::Move<char>> MisereBoard::get_valid_moves(char symbol) const {
     return moves;
 }
 
+// ==================== Misere MinimaxPlayer ====================
 
 MisereMinimaxPlayer::MisereMinimaxPlayer(std::string name, char symbol)
     : bgf::Player<char>(std::move(name), symbol, bgf::PlayerType::AI) {
@@ -138,6 +141,8 @@ std::optional<bgf::Move<char>> MisereMinimaxPlayer::choose_move() {
 
     return best_move;
 }
+
+// ==================== Misere ConsoleUI ====================
 
 MisereConsoleUI::MisereConsoleUI()
     : bgf::ConsoleUI<char>(3) {

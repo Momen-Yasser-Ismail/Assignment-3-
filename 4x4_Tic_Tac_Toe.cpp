@@ -1,8 +1,8 @@
-#include "XO4_Game.h"
+#include "4x4_Tic_Tac_Toe.h"
 #include <cstdlib>
 #include <algorithm>
 
-// ==================== XO4Board ====================
+// ==================== XO4 Board ====================
 
 XO4Board::XO4Board() : bgf::Board<char>(4, 4, BLANK) {
     board[0] = {'O', 'X', 'O', 'X'};
@@ -87,7 +87,7 @@ std::vector<bgf::Move<char>> XO4Board::get_valid_moves(char symbol) const {
     return moves;
 }
 
-// ==================== XO4MinimaxPlayer ====================
+// ==================== XO4 MinimaxPlayer ====================
 
 XO4MinimaxPlayer::XO4MinimaxPlayer(std::string name, char symbol)
     : bgf::Player<char>(std::move(name), symbol, bgf::PlayerType::AI) {}
@@ -146,7 +146,7 @@ std::optional<bgf::Move<char>> XO4MinimaxPlayer::choose_move() {
     return best_move;
 }
 
-// ==================== XO4ConsoleUI ====================
+// ==================== XO4 ConsoleUI ====================
 
 XO4ConsoleUI::XO4ConsoleUI() : bgf::ConsoleUI<char>(3) {}
 

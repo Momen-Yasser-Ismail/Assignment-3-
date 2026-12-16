@@ -1,7 +1,9 @@
-#include "Diamond_Game.h"
+#include "Diamond_Tic_Tace_Toe.h"
 #include <algorithm>
 #include <iostream>
 #include <limits>
+
+// ==================== Diamond Board ====================
 
 DiamondBoard::DiamondBoard()
     : bgf::Board<char>(SIZE, SIZE, OUTSIDE) {
@@ -86,6 +88,8 @@ std::vector<bgf::Move<char>> DiamondBoard::get_valid_moves(char symbol) const {
     }
     return moves;
 }
+
+// ==================== Diamond MinimaxPlayer ====================
 
 DiamondMinimaxPlayer::DiamondMinimaxPlayer(std::string name, char symbol)
     : bgf::Player<char>(std::move(name), symbol, bgf::PlayerType::AI) {
@@ -202,6 +206,8 @@ std::optional<bgf::Move<char>> DiamondMinimaxPlayer::choose_move() {
 
     return best_move;
 }
+
+// ==================== Diamond ConsoleUI ====================
 
 DiamondConsoleUI::DiamondConsoleUI()
     : bgf::ConsoleUI<char>(3) {
