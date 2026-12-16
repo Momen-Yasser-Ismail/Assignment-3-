@@ -7,6 +7,7 @@
 XO4Board::XO4Board() : bgf::Board<char>(4, 4, BLANK) {
     board[0] = {'O', 'X', 'O', 'X'};
     board[3] = {'X', 'O', 'X', 'O'};
+    ++position_counts[position_key()];
 }
 
 bool XO4Board::update_board(const bgf::Move<char>& move) {
@@ -24,6 +25,7 @@ bool XO4Board::update_board(const bgf::Move<char>& move) {
     board[fx][fy] = BLANK;
     board[x][y] = s;
     ++n_moves;
+    ++position_counts[position_key()];
     return true;
 }
 
@@ -39,6 +41,10 @@ bool XO4Board::undo_move(const bgf::Move<char>& move) {
     board[fx][fy] = s;
     board[x][y] = BLANK;
     --n_moves;
+
+    auto it = position_counts.find(position_key());
+    if (it != position_counts.end() && it->second > 0) --it->second;
+
     return true;
 }
 
@@ -61,9 +67,20 @@ bool XO4Board::is_win(const bgf::Player<char>& player) const {
 }
 
 bool XO4Board::is_draw(const bgf::Player<char>& player) const {
-    // No draw rule is specified. Treat a blocked next player as a draw.
+    // Threefold repetition is a draw, and so is a blocked next player.
+    auto it = position_counts.find(position_key());
+    if (it != position_counts.end() && it->second >= 3) return true;
+
     char opponent = player.get_symbol() == 'X' ? 'O' : 'X';
     return !is_win(player) && get_valid_moves(opponent).empty();
+}
+
+std::string XO4Board::position_key() const {
+    std::string key;
+    key.reserve(16);
+    for (const auto& row : board)
+        for (char c : row) key += c;
+    return key;
 }
 
 std::unique_ptr<bgf::Board<char>> XO4Board::clone() const {
@@ -96,6 +113,49 @@ char XO4MinimaxPlayer::opponent_symbol() const {
     return symbol == 'X' ? 'O' : 'X';
 }
 
+int XO4MinimaxPlayer::evaluate(const bgf::Board<char>& board) const {
+    char mine = symbol;
+    char theirs = opponent_symbol();
+    int dx[] = {0, 1, 1, 1};
+    int dy[] = {1, 0, 1, -1};
+    int score = 0;
+
+    // Open two-in-a-rows: two of a symbol and one empty cell in a line of three.
+    for (int d = 0; d < 4; ++d) {
+        for (int i = 0; i < 4; ++i) {
+            for (int j = 0; j < 4; ++j) {
+                int x = i + 2 * dx[d], y = j + 2 * dy[d];
+                if (!board.in_bounds(x, y)) continue;
+
+                char a = board.get_cell(i, j);
+                char b = board.get_cell(i + dx[d], j + dy[d]);
+                char c = board.get_cell(x, y);
+
+                int blanks = (a == ' ') + (b == ' ') + (c == ' ');
+                if (blanks != 1) continue;
+
+                if (a == mine && b == mine) ++score;
+                else if (a == mine && c == mine) ++score;
+                else if (b == mine && c == mine) ++score;
+                else if (a == theirs && b == theirs) --score;
+                else if (a == theirs && c == theirs) --score;
+                else if (b == theirs && c == theirs) --score;
+            }
+        }
+    }
+    score *= 5;
+
+    // A small bonus for the four centre cells.
+    const int centre[4][2] = { {1,1}, {1,2}, {2,1}, {2,2} };
+    for (const auto& p : centre) {
+        char cell = board.get_cell(p[0], p[1]);
+        if (cell == mine) ++score;
+        else if (cell == theirs) --score;
+    }
+
+    return score;
+}
+
 int XO4MinimaxPlayer::minimax(bgf::Board<char>& sim_board, int depth,
                               bool is_maximizing) const {
     bgf::Player<char> self(name, symbol, bgf::PlayerType::AI);
@@ -109,7 +169,7 @@ int XO4MinimaxPlayer::minimax(bgf::Board<char>& sim_board, int depth,
     if (moves.empty()) return 0;
 
     // Stop after four moves, including the original candidate move.
-    if (depth == 4) return 0;
+    if (depth == 4) return evaluate(sim_board);
 
     int best_score = is_maximizing ? -1000 : 1000;
     for (const auto& move : moves) {

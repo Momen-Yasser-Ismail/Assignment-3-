@@ -20,6 +20,8 @@ class fivebyfiveboard : public bgf::Board<char> {
 
         bool is_win(const bgf::Player<char>& player) const override;
 
+        bool is_lose(const bgf::Player<char>& player) const override;
+
         bool is_draw(const bgf::Player<char>& player) const override ;
 
         std::unique_ptr<bgf::Board<char>> clone() const override;

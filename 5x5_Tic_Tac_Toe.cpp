@@ -121,11 +121,27 @@ bool fivebyfiveboard::is_win(const bgf::Player<char>&player)const{
     
 }
 
+bool fivebyfiveboard::is_lose(const bgf::Player<char>&player)const{
+
+    if (n_moves < 24) return false;
+
+    char sym = player.get_symbol();
+
+    char opp;
+
+    if (sym == 'X') opp = 'O';
+
+    else opp = 'X';
+
+    return count_three(sym) < count_three(opp);
+
+}
+
 bool fivebyfiveboard::is_draw(const bgf::Player<char>&player) const{
     
     if (n_moves<24)return false;
     
-    return n_moves == 24 && count_three('X') == count_three('O');
+    return count_three('X') == count_three('O');
 
 }
 
@@ -323,7 +339,7 @@ optional<bgf::Move<char>> fui::get_human_move(const bgf::Player<char>& player){
         
         cin.ignore(numeric_limits<std::streamsize>::max(), '\n');
 
-        cout << "Invalid input. Please enter two numbers between 0 and 2: ";
+        cout << "Invalid input. Please enter two numbers between 0 and 4: ";
     
     }
 

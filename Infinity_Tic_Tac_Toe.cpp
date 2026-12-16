@@ -25,6 +25,22 @@ bool InfinityBoard::update_board(const bgf::Move<char>& move) {
     return true;
 }
 
+bool InfinityBoard::undo_move(const bgf::Move<char>& move) {
+    int x = move.get_x(), y = move.get_y();
+    if (!in_bounds(x, y) || board[x][y] != move.get_symbol()) return false;
+
+    board[x][y] = BLANK;
+    --n_moves;
+
+    for (auto it = order.begin(); it != order.end(); ++it) {
+        if (it->first == x && it->second == y) {
+            order.erase(it);
+            break;
+        }
+    }
+    return true;
+}
+
 bool InfinityBoard::has_line(char s) const {
     for (int i = 0; i < 3; ++i) {
         if ((board[i][0] == s && board[i][1] == s && board[i][2] == s) ||

@@ -1,9 +1,15 @@
 #pragma once
 #include "BoardGame_Framework.h"
+#include <map>
+#include <string>
 
 class XO4Board : public bgf::Board<char> {
 private:
     static constexpr char BLANK = ' ';
+
+    std::map<std::string, int> position_counts;
+
+    std::string position_key() const;
 public:
     XO4Board();
     bool update_board(const bgf::Move<char>& move) override;
@@ -17,6 +23,7 @@ public:
 class XO4MinimaxPlayer : public bgf::Player<char> {
 private:
     char opponent_symbol() const;
+    int evaluate(const bgf::Board<char>& board) const;
     int minimax(bgf::Board<char>& sim_board, int depth, bool is_maximizing) const;
 
 public:

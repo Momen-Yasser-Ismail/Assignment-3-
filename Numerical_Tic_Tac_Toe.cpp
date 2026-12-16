@@ -99,7 +99,7 @@ int NumXOMinimaxPlayer::minimax(bgf::Board<int>& sim_board, int depth, bool maxi
 
     if (sim_board.is_win(me)) return 10 - depth;
     if (sim_board.is_win(opp)) return depth - 10;
-    if (sim_board.is_draw(me) || depth >= 5) return 0;
+    if (sim_board.is_draw(me) || depth >= 3) return 0;
 
     int turn_sym = maximizing ? symbol : opp_sym;
     auto moves = sim_board.get_valid_moves(turn_sym);

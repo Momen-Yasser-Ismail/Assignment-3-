@@ -4,6 +4,8 @@
 
 // Include the necessary headers for the game classes
 #include "BoardGame_Framework.h"
+#include "SUS.h"
+#include "Four_in_a_Row.h"
 #include "5x5_Tic_Tac_Toe.h"
 #include "Word_Tic_Tac_Toe.h"
 #include "Misere_Tic_Tac_Toe.h"
@@ -15,8 +17,24 @@
 #include "Memory_Tic_Tac_Toe.h"
 
 // Game 1 (SUS)
+void play_SUS() {
+    auto ui = std::make_shared<SUSConsoleUI>();
+    auto board = std::make_shared<SUSBoard>();
+    auto players = ui->setup_players();
+
+    bgf::GameEngine<char> engine(board, players, ui);
+    engine.run();
+}
 
 // Game 2 (Four-in-a-Row)
+void play_four_in_a_row() {
+    auto ui = std::make_shared<FourInARowConsoleUI>();
+    auto board = std::make_shared<FourInARowBoard>();
+    auto players = ui->setup_players();
+
+    bgf::GameEngine<char> engine(board, players, ui);
+    engine.run();
+}
 
 // Game 3 (5 x5 Tic-Tac-Toe)
 void play_5x5_tic_tac_toe() {
@@ -121,8 +139,8 @@ int main() {
                   << "  [7] 4x4 Tic-Tac-Toe\n"
                   << "  [8] Pyramid Tic-Tac-Toe\n"
                   << "  [9] Numerical X-O (3x3)\n"
-                  << "  [10] Infinity X-O\n"
-                  << "  [11] Memory X-O (3x3)\n"
+                  << "  [10] Infinity Tic-Tac-Toe (#11)\n"
+                  << "  [11] Memory Tic-Tac-Toe (#13)\n"
                   << "  [0] Exit\n"
                   << "------------------------------------\n"
                   << "Choose an option: ";
@@ -142,12 +160,10 @@ int main() {
 
         switch (choice) {
         case 1:
-            // play_sus(); // Implement this function if needed
-            std::cout << "SUS game is not implemented yet.\n";
+            play_SUS();
             break;
         case 2:
-            // play_four_in_a_row(); // Implement this function if needed
-            std::cout << "Four-in-a-Row game is not implemented yet.\n";
+            play_four_in_a_row();
             break;
         case 3:
             play_5x5_tic_tac_toe();
