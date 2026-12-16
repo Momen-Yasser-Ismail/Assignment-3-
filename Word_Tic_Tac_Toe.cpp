@@ -1,15 +1,9 @@
-# include "word_tic_tac_toe.h"
-
+# include "Word_Tic_Tac_Toe.h"
 # include <iostream>
-
 # include <fstream>
-
 # include <algorithm>
-
 # include <cctype>
-
 # include <limits>
-
 # include <random>
 
 using namespace std;
@@ -56,6 +50,8 @@ const unordered_set<string>& wordboard::dictionary(){
     return words;
 
 }
+
+// ==================== Word Board ====================
 
 wordboard::wordboard():bgf::Board<char>(3,3,empty){
 
@@ -185,6 +181,8 @@ vector<bgf::Move<char>> wordboard::get_valid_moves(char) const{
 
 }
 
+// ==================== Word MinimaxPlayer ====================
+
 wordplayer::wordplayer(string name , char sym):bgf::Player<char>(move(name) , sym , bgf::PlayerType::AI){
 
 }
@@ -298,6 +296,8 @@ optional<bgf::Move<char>> wordrandomplayer::choose_move(){
 
 }
 
+// ==================== Word ConsoleUI ====================
+
 wordui::wordui():bgf::ConsoleUI<char>(3){
 
 }
@@ -362,13 +362,4 @@ optional<bgf::Move<char>> wordui::get_human_move(const bgf::Player<char>& player
 
     return bgf::Move<char>(x, y, static_cast<char>(toupper(static_cast<unsigned char>(letter))));
 
-}
-
-int main (){
-    auto ui = std::make_shared<wordui>();
-    auto board = std::make_shared<wordboard>();
-    auto players = ui->setup_players();
-
-    bgf::GameEngine<char> engine(board, players, ui);
-    engine.run();
 }

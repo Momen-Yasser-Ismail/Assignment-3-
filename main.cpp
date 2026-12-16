@@ -5,6 +5,7 @@
 // Include the necessary headers for the game classes
 #include "BoardGame_Framework.h"
 #include "5x5_Tic_Tac_Toe.h"
+#include "Word_Tic_Tac_Toe.h"
 #include "Misere_Tic_Tac_Toe.h"
 #include "Diamond_Tic_Tace_Toe.h"
 #include "4x4_Tic_Tac_Toe.h"
@@ -28,7 +29,14 @@ void play_5x5_tic_tac_toe() {
 }
 
 // Game 4 (Word Tic-Tac-Toe)
+void play_word_tic_tac_toe() {
+    auto ui = std::make_shared<wordui>();
+    auto board = std::make_shared<wordboard>();
+    auto players = ui->setup_players();
 
+    bgf::GameEngine<char> engine(board, players, ui);
+    engine.run();
+}
 // Game 5 (Misere Tic-Tac-Toe)
 void play_misere() {
     auto ui = std::make_shared<MisereConsoleUI>();
@@ -145,8 +153,7 @@ int main() {
             play_5x5_tic_tac_toe();
             break;
         case 4:
-            // play_word_tic_tac_toe(); // Implement this function if needed
-            std::cout << "Word Tic-Tac-Toe game is not implemented yet.\n";
+            play_word_tic_tac_toe();
             break;
         case 5:
             play_misere();
