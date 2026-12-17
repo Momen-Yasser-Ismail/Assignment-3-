@@ -1,6 +1,6 @@
 # CS213 Assignment 3 Part 2: Board Games Collection
 
-A console collection of eleven board games, written in C++ for CS213: Programming II at Cairo University, Faculty of Computers and Artificial Intelligence. Assignment 3, Part 2.
+A collection of eleven board games written in C++ for CS213: Programming II at Cairo University, Faculty of Computers and Artificial Intelligence. Assignment 3, Part 2. The games run in the console, and a Qt GUI runs the same games in a window.
 
 The games run on a small board-game framework the team wrote in `BoardGame_Framework.h`, built on the base framework given with the assignment. Each game plugs into that framework, and one menu in `main.cpp` starts any of them. Every game asks for the two players' names and types: human, random computer, or smart AI.
 
@@ -85,4 +85,11 @@ Each game also offers a random computer player, which picks a legal move at rand
 
 ## GUI
 
-There is no GUI build. Everything runs in the console, so `VIDEO_GUI` in `team.txt` is marked N/A.
+The project also has a Qt 6 Widgets GUI that runs all eleven games in one window. It sits in `GUI Files/`, and it does not change the game code: `GUI Files/legacy_game_logic/` is the console source copied as it is, so the same classes and the same framework serve both builds.
+
+- `gui/mainwindow.*`: the window. One `QMainWindow` holding one custom-painted widget. The four screens (Home, Games, Setup, Play) are all drawn with `QPainter`, so there are no `.ui` files and no widget per cell, and a click is matched against the rectangles pushed during the last paint.
+- `gui/gamesession.*`: the link between the window and the game classes. `GameSession` is an abstract interface, `Session<T>` holds the board, the two players and one `bgf::GameEngine<T>`, and `makeSession()` maps a menu number to a board and a pair of players.
+- `gui/sound.h`: four short sound cues generated in memory, so no audio files are needed.
+- `CMakeLists.txt`: the Qt build. It compiles `legacy_game_logic/*.cpp` with the GUI files, links Qt6 Widgets, and copies `dic.txt` next to the built program.
+
+To build it, open `CMakeLists.txt` in Qt Creator, choose the kit Desktop Qt 6 MinGW 64-bit and press Run. To run the `.exe` outside Qt Creator, use `windeployqt` and keep `dic.txt` next to it.
